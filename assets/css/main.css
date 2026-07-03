@@ -184,6 +184,8 @@ body {
 	height: 100%;
 	min-width: 320px;
 	cursor: none;
+	display: flex;
+	flex-direction: column;
 }
 
 body.is-preload *,
@@ -2014,6 +2016,7 @@ body.is-touch .main {
 	/* Footer padding */
 	text-align: center;
 	/* Center the text */
+	margin-top: auto;
 }
 
 #footer .icons {
