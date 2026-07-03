@@ -1780,7 +1780,7 @@ body {
 }
 
 #main-section .grid-item {
-	padding: 20px;
+	padding: 0px;
 	background: rgba(0, 0, 0, 0.5);
 	border-radius: 0;
 	display: flex;
@@ -1819,6 +1819,7 @@ body {
 .main.style3 {
 	text-align: center;
 	padding: 1em 0 1em 0;
+	width: 100%;
 }
 
 .main.style3 .content>header {
