@@ -121,10 +121,34 @@ style="fill:#000000;">
 		<script>
 			document.addEventListener('DOMContentLoaded', function() {
 				document.querySelectorAll('.video-card').forEach(function(card) {
+					var videoSrc = card.dataset.video;
+					var video = card.querySelector('video');
+					var overlay = card.querySelector('.play-overlay');
+
+					var thumbVideo = document.createElement('video');
+					thumbVideo.src = videoSrc;
+					thumbVideo.crossOrigin = 'anonymous';
+					thumbVideo.muted = true;
+					thumbVideo.preload = 'metadata';
+
+					thumbVideo.addEventListener('loadedmetadata', function() {
+						var seekTime = Math.min(1, thumbVideo.duration * 0.1);
+						thumbVideo.currentTime = seekTime;
+					});
+
+					thumbVideo.addEventListener('seeked', function() {
+						var canvas = document.createElement('canvas');
+						canvas.width = 320;
+						canvas.height = 180;
+						var ctx = canvas.getContext('2d');
+						ctx.drawImage(thumbVideo, 0, 0, canvas.width, canvas.height);
+						var thumbUrl = canvas.toDataURL('image/jpeg', 0.7);
+						card.style.backgroundImage = 'url(' + thumbUrl + ')';
+						card.style.backgroundSize = 'cover';
+						card.style.backgroundPosition = 'center';
+					});
+
 					card.addEventListener('click', function() {
-						var videoSrc = this.dataset.video;
-						var video = this.querySelector('video');
-						var overlay = this.querySelector('.play-overlay');
 						if (video && overlay) {
 							video.src = videoSrc;
 							video.controls = true;
