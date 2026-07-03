@@ -34,22 +34,27 @@
 				<header>
 					<h2>Animations</h2>
 				</header>
-				<div class="video-container">
-					<video width="960" height="540" autoplay loop muted playsinline>
-						<source src="https://res.cloudinary.com/dpqmjvxkm/video/upload/v1716676218/anime_oikdmz.mp4" type="video/mp4">
-					</video>
-					<video width="100%" height="100%" autoplay loop muted playsinline>
-						<source src="https://res.cloudinary.com/dpqmjvxkm/video/upload/v1722032833/kfinal_v6atuj.mp4" type="video/mp4">
-					</video>
-					<video width="100%" height="100%" autoplay loop muted playsinline>
-						<source src="https://res.cloudinary.com/dpqmjvxkm/video/upload/v1722032940/ROSHNI_SAHOO_ANM_FINAL_ASSIGNMENT_ptaaxv.mp4" type="video/mp4">
-					</video>
-					<video width="100%" height="100%" autoplay loop muted playsinline>
-						<source src="https://res.cloudinary.com/dpqmjvxkm/video/upload/v1722032926/ROSHNI_SAHOO_SEM_6_AMN_ASSIGNMENT_ekcyep.mp4" type="video/mp4">
-					</video>
-					<video width="100%" height="100%" autoplay loop muted playsinline>
-						<source src="https://res.cloudinary.com/dpqmjvxkm/video/upload/v1722032914/Waste_to_Wonders_-_Made_with_Clipchamp_qzdlc7.mp4" type="video/mp4">
-					</video>
+				<div class="video-grid">
+					<div class="video-card" data-video="https://res.cloudinary.com/dpqmjvxkm/video/upload/v1716676218/anime_oikdmz.mp4">
+						<video preload="none" playsinline></video>
+						<div class="play-overlay"><span class="play-icon">▶</span></div>
+					</div>
+					<div class="video-card" data-video="https://res.cloudinary.com/dpqmjvxkm/video/upload/v1722032833/kfinal_v6atuj.mp4">
+						<video preload="none" playsinline></video>
+						<div class="play-overlay"><span class="play-icon">▶</span></div>
+					</div>
+					<div class="video-card" data-video="https://res.cloudinary.com/dpqmjvxkm/video/upload/v1722032940/ROSHNI_SAHOO_ANM_FINAL_ASSIGNMENT_ptaaxv.mp4">
+						<video preload="none" playsinline></video>
+						<div class="play-overlay"><span class="play-icon">▶</span></div>
+					</div>
+					<div class="video-card" data-video="https://res.cloudinary.com/dpqmjvxkm/video/upload/v1722032926/ROSHNI_SAHOO_SEM_6_AMN_ASSIGNMENT_ekcyep.mp4">
+						<video preload="none" playsinline></video>
+						<div class="play-overlay"><span class="play-icon">▶</span></div>
+					</div>
+					<div class="video-card" data-video="https://res.cloudinary.com/dpqmjvxkm/video/upload/v1722032914/Waste_to_Wonders_-_Made_with_Clipchamp_qzdlc7.mp4">
+						<video preload="none" playsinline></video>
+						<div class="play-overlay"><span class="play-icon">▶</span></div>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -105,14 +110,33 @@ style="fill:#000000;">
 		</footer>
 
 		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.poptrox.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.poptrox.min.js"></script>
+		<script src="assets/js/jquery.scrolly.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+		<script>
+			document.addEventListener('DOMContentLoaded', function() {
+				document.querySelectorAll('.video-card').forEach(function(card) {
+					card.addEventListener('click', function() {
+						var videoSrc = this.dataset.video;
+						var video = this.querySelector('video');
+						var overlay = this.querySelector('.play-overlay');
+						if (video && overlay) {
+							video.src = videoSrc;
+							video.controls = true;
+							video.play();
+							video.classList.add('playing');
+							overlay.style.display = 'none';
+						}
+					});
+				});
+			});
+		</script>
+
 
 	</body>
 </html>
