@@ -983,6 +983,7 @@ ul.actions {
 	list-style: none;
 	margin-left: -1em;
 	padding-left: 0;
+	padding-top: 0.5em;
 }
 
 ul.actions li {
@@ -1238,7 +1239,7 @@ header p {
 }
 
 footer {
-	margin-top: 2em;
+	margin-top: 4em;
 }
 
 /* Table */
@@ -2009,7 +2010,7 @@ body.is-touch .main {
 /* Footer */
 
 #footer {
-	background-color: #333;
+	background-color: #000000;
 	/* Footer background color */
 	color: #fff;
 	/* Footer text color */
@@ -3119,4 +3120,39 @@ input[type="submit"],
 	to {
 		--scroll-y-position: 100%;
 	}
+}
+
+/* Publications */
+
+.publications {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 2em;
+	max-width: 900px;
+	margin: 0 auto 2em auto;
+}
+
+.publications .pub-item {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	padding: 1.5em;
+	border: 1px solid rgba(229, 230, 231, 0.35);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.publications .pub-item h3 {
+	margin: 0;
+	font-size: 1.35em;
+}
+
+.publications .pub-item p {
+	margin: 0;
+	font-size: 0.95em;
+	opacity: 0.9;
+}
+
+.publications .pub-item .button.style2 {
+	margin-top: auto;
 }
