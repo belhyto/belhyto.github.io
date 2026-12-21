@@ -319,7 +319,7 @@ select {
 	font-weight: 300;
 	font-size: 18pt;
 	line-height: 1.75em;
-	color: #5b6c75;
+	color: #ffffff;
 	letter-spacing: 0.025em;
 }
 
@@ -2097,6 +2097,15 @@ body.is-touch .main {
 
 @media screen and (max-width: 736px) {
 
+	body {
+		height: auto;
+		min-height: 100vh;
+	}
+
+	#footer {
+		flex-shrink: 0;
+	}
+
 	#footer .icons {
 		flex-direction: row;
 		/* Stack icons vertically */
@@ -2773,6 +2782,279 @@ body.is-touch .main {
 	}
 }
 
+/* Hero */
+#hero {
+	position: relative;
+	width: 100%;
+	min-height: 60vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 4em 0;
+	background: black;
+}
+
+.hero-content {
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 0 1em;
+}
+
+.hero-name {
+	font-size: 4em;
+	font-weight: 900;
+	letter-spacing: -0.05em;
+	color: #ffffff;
+	margin: 0 0 0.5em 0;
+	text-transform: uppercase;
+}
+
+.hero-interests {
+	font-size: 1.5em;
+	color: #93A7C5;
+	margin: 0 0 2em 0;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+ul.hero-socials {
+	display: flex;
+	justify-content: center;
+	gap: 1.5em;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	flex-wrap: wrap;
+}
+
+ul.hero-socials li {
+	display: inline-block;
+}
+
+ul.hero-socials a {
+	display: inline-block;
+	width: 2em;
+	height: 2em;
+	line-height: 2em;
+	text-align: center;
+	border: 0;
+}
+
+ul.hero-socials svg {
+	width: 2em;
+	height: 2em;
+}
+
+/* Glitch effect */
+.glitch {
+	position: relative;
+	color: inherit;
+}
+
+.glitch:hover,
+.glitch:focus {
+	animation: glitch-anim 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+.glitch::before,
+.glitch::after {
+	content: attr(data-text);
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;	
+	height: 100%;
+	background: transparent;
+}
+
+.glitch::before {
+	left: 1px;
+	text-shadow: -1px 0 #ff00c1;
+	clip: rect(22px, 9999px, 75px, 0);
+	animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+	left: -1px;
+	text-shadow: -1px 0 #00fff9;
+	clip: rect(85px, 9999px, 140px, 0);
+	animation: glitch-anim-3 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+	0% {
+		transform: translate(0);
+	}
+	20% {
+		transform: translate(-2px, 2px);
+	}
+	40% {
+		transform: translate(-2px, -2px);
+	}
+	60% {
+		transform: translate(2px, 2px);
+	}
+	80% {
+		transform: translate(2px, -2px);
+	}
+	100% {
+		transform: translate(0);
+	}
+}
+
+@keyframes glitch-anim-2 {
+	0% {
+		clip: rect(12px, 9999px, 70px, 0);
+	}
+	20% {
+		clip: rect(60px, 9999px, 30px, 0);
+	}
+	40% {
+		clip: rect(10px, 9999px, 90px, 0);
+	}
+	60% {
+		clip: rect(40px, 9999px, 50px, 0);
+	}
+	80% {
+		clip: rect(70px, 9999px, 20px, 0);
+	}
+	100% {
+		clip: rect(12px, 9999px, 70px, 0);
+	}
+}
+
+@keyframes glitch-anim-3 {
+	0% {
+		clip: rect(30px, 9999px, 100px, 0);
+	}
+	20% {
+		clip: rect(80px, 9999px, 10px, 0);
+	}
+	40% {
+		clip: rect(50px, 9999px, 120px, 0);
+	}
+	60% {
+		clip: rect(10px, 9999px, 70px, 0);
+	}
+	80% {
+		clip: rect(90px, 9999px, 40px, 0);
+	}
+	100% {
+		clip: rect(30px, 9999px, 100px, 0);
+	}
+}
+
+/* Comic style polygon panels */
+.comic-section .content {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 2em 1em;
+}
+
+.comic-grid {
+	display: grid;
+	grid-template-columns: 2fr 2fr;
+	grid-template-rows: 2fr 2fr;
+	gap: 2em;
+	width: 100%;
+	height: auto;
+}
+
+.comic-panel {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	border: 7px solid rgba(54, 56, 57, 0.017);
+	overflow: hidden;
+	background: rgba(54, 56, 57, 0.6);
+}
+
+.comic-panel header {
+	margin: 3em 0 1em 0;
+}
+
+.comic-panel header h2 {
+	margin: 0;
+	color: #ffffff;
+	font-size: 2em;
+	letter-spacing: -0.0325em;
+}
+
+.cs-page .main-section.dark .comic-panel .button.style2 {
+	margin-top: 1em;
+	border-color: #0066FF;
+	color: #ffffff;
+}
+
+.cs-page .main-section.dark .comic-panel .button.style2:hover,
+.cs-page .main-section.dark .comic-panel .button.style2:focus-visible {
+	background-color: rgba(255, 255, 255, 0.125);
+	border-color: #0066FF;
+	box-shadow: 0 0 8px rgba(0, 102, 255, 0.9), 0 0 20px rgba(0, 102, 255, 0.65);
+	text-shadow: -2px 0 #ff00c1, 2px 0 #00fff9;
+	animation: glitch-anim 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+.cs-page,
+.cs-page #hero,
+.cs-page #main-section,
+.cs-page #header {
+	background: #000000;
+}
+
+.cs-page h1,
+.cs-page h1 a {
+	color: #ffffff;
+}
+
+.panel1 {
+	clip-path: polygon(0 0, 100% 5%, 100% 90%, 85% 100%, 0 100%);
+}
+
+.panel2 {
+	clip-path: polygon(5% 0, 100% 0, 100% 100%, 0 95%, 0 15%);
+}
+
+.panel3 {
+	clip-path: polygon(0 10%, 100% 0, 100% 100%, 15% 100%, 0 85%);
+}
+
+.panel4 {
+	clip-path: polygon(15% 0, 100% 10%, 100% 90%, 85% 100%, 0 100%);
+}
+
+@media screen and (max-width: 736px) {
+	.comic-grid {
+		grid-template-columns: 1fr;
+		grid-template-rows: repeat(4, 1fr);
+		height: auto;
+	}
+
+	.comic-panel {
+		height: 35vh;
+		min-height: 300px;
+	}
+}
+
+@media screen and (max-width: 736px) {
+	.hero-name {
+		font-size: 2.5em;
+	}
+
+	.hero-interests {
+		font-size: 1.1em;
+	}
+
+	.comic-panel {
+		min-height: 260px;
+	}
+}
+
 /* Custom Cursor */
 .custom-cursor {
 	position: fixed;
@@ -2796,4 +3078,45 @@ input[type="button"],
 input[type="submit"],
 .button {
 	cursor: none;
+}
+
+@property --scroll-y-position {
+	syntax: "<percentage>";
+	initial-value: 0%;
+	inherits: false;
+}
+
+.scroll-indicator {
+	position: fixed;
+	top: 0;
+	right: 0;
+	z-index: 10001;
+	width: 4px;
+	height: 100vh;
+	pointer-events: none;
+	background-color: rgba(74, 209, 255, 0.12);
+	background-image: radial-gradient(
+		circle at 50% var(--scroll-y-position),
+		#4AD1FF 0%,
+		rgba(74, 209, 255, 0.8) 10px,
+		rgba(74, 209, 255, 0.5) 20px,
+		rgba(74, 209, 255, 0) 40px
+	);
+}
+
+@supports (animation-timeline: scroll()) {
+	.scroll-indicator {
+		animation: scroll-indicator-glow 1s linear both;
+		animation-timeline: scroll(root block);
+		animation-range: 0% 100%;
+	}
+}
+
+@keyframes scroll-indicator-glow {
+	from {
+		--scroll-y-position: 0%;
+	}
+	to {
+		--scroll-y-position: 100%;
+	}
 }
